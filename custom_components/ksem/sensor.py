@@ -257,7 +257,8 @@ class KsemObisModbusSensor(CoordinatorEntity, SensorEntity):
                 self._attr_state_class = SensorStateClass.MEASUREMENT
             else:
                 self._attr_state_class = None
-        ident = next(iter(device_info["identifiers"]))[1]
+        identifiers = getattr(device_info, "identifiers", None) or device_info["identifiers"]
+        ident = next(iter(identifiers))[1]
         self._attr_unique_id = f"{ident}_obis_{address}"
         self._attr_device_info = device_info
 
