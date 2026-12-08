@@ -160,7 +160,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         name="Wallbox",
         manufacturer="Kostal",
         model="Enector",
-        via_device=(DOMAIN, serial),
     )
 
 
