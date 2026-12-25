@@ -44,7 +44,7 @@ Führt die sinnvollen Änderungen aus den Forks von @nbrass, @HenrikSte, @jhaake
 
 ### Noch nicht an einem Gerät geprüft
 
-- Der Ladeplan, die Solar-Plus-Werte an einem KSEM der ersten Generation und die Phasenumschaltung dort. Lesen, Lademodus und Batterienutzung sind an so einem Gerät (`hw0100`) geprüft.
+- Der Ladeplan, das Pausieren und die Solar-Plus-Werte an einem KSEM der ersten Generation. Lesen, Lademodus, Batterienutzung und Phasenumschaltung sind an so einem Gerät (`hw0100`) geprüft, ohne Wallbox am KSEM.
 - ENECTOR AC G2
 
 Ältere Versionen: [Releases](https://github.com/MeisterTR/ha-kostal-smartmeter/releases)
