@@ -20,7 +20,7 @@
   "requirements": [
     "pymodbus>=3.7.0"
   ],
-  "version": "0.5.0",
+  "version": "2.2.0",
   "zeroconf": [
     {
       "type": "_ship._tcp.local.",

@@ -76,7 +76,7 @@ data:
 - Modbus with TLS (port 802) is not supported.
 - Reporting a problem: *Device page → ⋮ → Download diagnostics* and attach the file to an [issue](https://github.com/MeisterTR/ha-kostal-smartmeter/issues). Password and serial numbers are removed.
 
-Thanks to the authors of the forks that went into 0.5.0, listed in the [German README](README.md#mitgemacht-haben).
+Thanks to the authors of the forks that went into 2.2.0, listed in the [German README](README.md#mitgemacht-haben).
 
 ## License
 

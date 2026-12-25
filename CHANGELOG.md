@@ -1,6 +1,8 @@
 # Änderungen
 
-## 0.5.0
+## 2.2.0
+
+Die Nummer springt von 0.4.0 auf 2.2.0, damit sie über der aller Forks liegt.
 
 Führt die sinnvollen Änderungen aus den Forks von @nbrass, @HenrikSte, @jhaake2308, @enra64, @nightrunner59, @majestro84 und @SAY-5 zusammen. Entitäts-IDs und Verlauf bleiben erhalten.
 

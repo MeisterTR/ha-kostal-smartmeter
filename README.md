@@ -117,7 +117,7 @@ flowchart LR
 
 ## Mitgemacht haben
 
-Version 0.5.0 führt die Arbeit aus mehreren Forks zusammen. Danke an:
+Version 2.2.0 führt die Arbeit aus mehreren Forks zusammen. Danke an:
 
 - [@nbrass](https://github.com/nbrass): große Überarbeitung mit Tests, Übersetzungen und Anpassung an Firmware 2.8.1
 - [@HenrikSte](https://github.com/HenrikSte): EVSE-Status, Ströme je Phase, Ladedauer
