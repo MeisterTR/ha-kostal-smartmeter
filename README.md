@@ -67,7 +67,7 @@ Ein KSEM im selben Netz wird meist von selbst gefunden. Alle Einzelheiten stehen
 | Gerät | Stand |
 |---|---|
 | KOSTAL Smart Energy Meter **G2** | mit Firmware 2.8.1 im Fork von [@nbrass](https://github.com/nbrass) getestet |
-| KOSTAL Smart Energy Meter, **erste Generation** (`hw0100`) | Modbus mit diesem Stand an einem Gerät geprüft, Steuern noch nicht |
+| KOSTAL Smart Energy Meter, **erste Generation** (`hw0100`) | Lesen, Lademodus und Batterienutzung mit 2.2.0 an einem Gerät geprüft, ohne Wallbox am KSEM |
 | KOSTAL **ENECTOR AC 3.7/11** (G1) | getestet, per RS485 am KSEM. Die Lademodi brauchen den Aktivierungscode *KOSTAL Wallbox ENECTOR G1* |
 | KOSTAL **ENECTOR AC G2** | nicht getestet, per LAN am KSEM |
 | Wallboxen anderer Hersteller | werden nicht unterstützt |

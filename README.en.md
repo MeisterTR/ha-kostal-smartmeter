@@ -30,7 +30,7 @@ This page is the short version. The detailed pages in [docs](docs) are in German
 
 The wallbox is read and controlled **through the KSEM**. Wallboxes of other makers are not supported; the meter works without a wallbox.
 
-Tested on a KSEM G2 (firmware 2.8.1, in the fork of [@nbrass](https://github.com/nbrass)) with an ENECTOR AC 3.7/11. On a first generation KSEM (`hw0100`) only reading over Modbus is tested. The ENECTOR AC G2 is untested.
+Tested on a KSEM G2 (firmware 2.8.1, in the fork of [@nbrass](https://github.com/nbrass)) with an ENECTOR AC 3.7/11. On a first generation KSEM (`hw0100`) reading, the charge mode and battery usage are tested, without a wallbox connected to the KSEM. The ENECTOR AC G2 is untested.
 
 ## Setup
 

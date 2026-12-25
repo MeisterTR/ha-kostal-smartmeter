@@ -153,6 +153,7 @@
             }),
             'label': 'Wallbox',
             'model': 'ac-3_7_11',
+            'parent_uuid': '**REDACTED**',
             'serial': '**REDACTED**',
             'state': 'stateFinishedSubStateChargingEnabled',
             'uuid': '**REDACTED**',

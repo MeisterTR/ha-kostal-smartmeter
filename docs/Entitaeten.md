@@ -61,7 +61,7 @@ Wer den Lademodus wählt, beendet damit den Time Mode und die Tarifsteuerung des
 
 ## Solar Plus
 
-*Mindestladeleistung* und *Min. PV-Leistung* gelten nur im Modus Solar Plus und lassen sich nur dort ändern. Sonst kommt eine Fehlermeldung, weil der KSEM die Werte in anderen Modi verwirft. Angezeigt werden sie immer.
+*Mindestladeleistung* und *Min. PV-Leistung* gelten nur im Modus Solar Plus und lassen sich nur dort ändern. Sonst kommt eine Fehlermeldung, weil der KSEM die Werte in anderen Modi verwirft. Angezeigt werden sie in jedem Lademodus, solange der KSEM die Wallbox erreicht.
 
 ## Batterienutzung
 

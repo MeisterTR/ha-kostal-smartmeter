@@ -19,6 +19,7 @@ TO_REDACT = {
     "Serial",
     "Mac",
     "uuid",
+    "parent_uuid",
 }
 
 
