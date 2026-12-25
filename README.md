@@ -1,88 +1,131 @@
-# Kostal Smartmeter and Enector Integration for Home Assistant
+<p align="center">
+  <img src="docs/banner.png" width="100%" alt="MeisterTR: Keine Probleme, sondern Lösungen.">
+</p>
 
-[![Static Badge](https://img.shields.io/badge/HACS-Custom-41BDF5?style=for-the-badge&logo=homeassistantcommunitystore&logoColor=white)](https://github.com/hacs/integration) 
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/MeisterTR/ha-kostal-smartmeter/total?style=for-the-badge)
-![GitHub Issues or Pull Requests](https://img.shields.io/github/issues/MeisterTR/ha-kostal-smartmeter?style=for-the-badge)
+<p align="center">
+  <img src="custom_components/ksem/brand/icon@2x.png" width="150" alt="Icon: Zählerskala mit Blitz als Zeiger">
+</p>
 
-![GitHub Release Date](https://img.shields.io/github/release-date-pre/MeisterTR/ha-kostal-smartmeter?style=for-the-badge&label=Latest%20Beta%20Release) [![GitHub Release](https://img.shields.io/github/v/release/MeisterTR/ha-kostal-smartmeter?include_prereleases&style=for-the-badge)](https://github.com/MeisterTR/ha-kostal-smartmeter/releases)
+<h1 align="center">Kostal Smartmeter für Home Assistant</h1>
 
-![GitHub Release Date](https://img.shields.io/github/release-date/MeisterTR/ha-kostal-smartmeter?style=for-the-badge&label=Latest%20Release) [![GitHub Release](https://img.shields.io/github/v/release/MeisterTR/ha-kostal-smartmeter?style=for-the-badge)](https://github.com/MeisterTR/ha-kostal-smartmeter/releases)
+<p align="center">
+  <b>KOSTAL Smart Energy Meter und ENECTOR-Wallbox lokal in Home Assistant.</b><br>
+  Netzbezug, PV, Batterie und Hausverbrauch ablesen, die Wallbox steuern. Ohne Cloud.
+</p>
 
+<p align="center">
+  <a href="https://github.com/MeisterTR/ha-kostal-smartmeter/releases"><img src="https://img.shields.io/github/v/release/MeisterTR/ha-kostal-smartmeter?label=Version" alt="Neueste Version"></a>
+  <a href="https://github.com/MeisterTR/ha-kostal-smartmeter/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/MeisterTR/ha-kostal-smartmeter/validate.yml?branch=main&label=Tests" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/Home_Assistant-ab_2025.2-41BDF5" alt="Home Assistant ab 2025.2">
+  <img src="https://img.shields.io/badge/HACS-Custom-41BDF5" alt="HACS: Custom Repository">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-MIT-blue" alt="Lizenz: MIT"></a>
+</p>
 
----
-## 📁 Installation
+<p align="center"><b>Deutsch</b> · <a href="README.en.md">English</a></p>
 
-### 📦 HACS (custom repository)
+## Inhalt
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MeisterTR&repository=ha-kostal-smartmeter&category=Integration)
+**Auf dieser Seite**
 
-### 🧰 Manual Installation (alternative)
+- [Was es kann](#was-es-kann)
+- [Passt es zu meinem Gerät?](#passt-es-zu-meinem-gerät)
+- [In drei Schritten einrichten](#in-drei-schritten-einrichten)
+- [Update von 0.4.0](#update-von-040)
+- [Sicherheit](#sicherheit)
+- [So hängt alles zusammen](#so-hängt-alles-zusammen)
+- [Mitgemacht haben](#mitgemacht-haben)
+- [Lizenz](#lizenz)
 
-1. Download this repository as ZIP or clone it.  
-2. Copy the folder `custom_components/ksem/` into your Home Assistant config directory:  
+**Ausführliche Anleitungen**
 
-## 🔧 Purpose
+| Seite | Darum geht es |
+|---|---|
+| [Einrichten](docs/Einrichtung.md) | Installation, KSEM vorbereiten, Passwort oder IP ändern, entfernen |
+| [Entitäten](docs/Entitaeten.md) | alle Sensoren und Bedienelemente, ihre Zustände und Grenzen |
+| [Beispiele](docs/Beispiele.md) | fertige Automationen und der Ladeplan |
+| [Fehlersuche](docs/Fehlersuche.md) | häufige Probleme und Fehlercodes der Wallbox |
+| [Entwicklung](docs/Entwicklung.md) | Tests ausführen, Aufbau des Codes |
+| [KSEM-API](api.md) | die inoffizielle Schnittstelle des KSEM |
+| [Änderungen](CHANGELOG.md) | was sich in welcher Version geändert hat |
 
-The **KSEM Smartmeter Integration** enables seamless integration of the **KOSTAL Smart Energy Meter (KSEM)** and connected **Kostal Enector wallboxes** into Home Assistant.  
+## Was es kann
 
-This custom component provides **local access** to real-time energy and charging data via the **built-in REST API** and **WebSocket interfaces** – without any dependency on the cloud.  
+| | |
+|---|---|
+| **Zähler** | Bezug und Einspeisung als Leistung und Energie, auch je Phase, passend für das Energie-Dashboard |
+| **Haus** | PV-Leistung, Batterie, Ladestand, Hausverbrauch aufgeteilt nach PV, Batterie und Netz |
+| **Wallbox** | Ladeleistung, Strom je Phase, geladene Energie, Ladedauer, Status, Fehlercode |
+| **Fahrzeug** | eingesteckt und lädt, als eigene Sensoren für Automationen |
+| **Steuern** | Lademodus, Pause, Phasenumschaltung, Batterienutzung, Solar-Plus-Werte |
+| **Ladeplan** | Wochenplan im KSEM per Aktion setzen und löschen, zum Beispiel für günstige Stunden |
+| **Ohne Wallbox** | der Zähler läuft auch allein, ohne Fehler im Protokoll |
 
-With this integration you can:  
-- Monitor **live charging data**, grid consumption, PV production, and household energy usage  
-- Control **charging modes** (e.g. solar-only, grid, hybrid, locked)  
-- Switch between **1-phase, 3-phase, or automatic** charging  
-- Set **minimum PV / charging quotas** and manage load balancing  
-- Expose all values to Home Assistant’s **energy dashboard**, automations, and scripts  
+Ein KSEM im selben Netz wird meist von selbst gefunden. Alle Einzelheiten stehen unter [Entitäten](docs/Entitaeten.md).
 
-This makes it possible to build advanced automations such as:  
-- Charging your EV only with PV surplus  
-- Prioritizing house or battery consumption before charging the car  
-- Dynamically adjusting charging power based on current load  
-- Using Tibber or other dynamic tariffs to optimize charging costs  
+## Passt es zu meinem Gerät?
 
-In short: **complete local control and monitoring of your KSEM and wallbox directly in Home Assistant.**  
+| Gerät | Stand |
+|---|---|
+| KOSTAL Smart Energy Meter **G2** | mit Firmware 2.8.1 im Fork von [@nbrass](https://github.com/nbrass) getestet |
+| KOSTAL Smart Energy Meter, **erste Generation** (`hw0100`) | Modbus mit diesem Stand an einem Gerät geprüft, Steuern noch nicht |
+| KOSTAL **ENECTOR AC 3.7/11** (G1) | getestet, per RS485 am KSEM. Die Lademodi brauchen den Aktivierungscode *KOSTAL Wallbox ENECTOR G1* |
+| KOSTAL **ENECTOR AC G2** | nicht getestet, per LAN am KSEM |
+| Wallboxen anderer Hersteller | werden nicht unterstützt |
 
----
+Die Wallbox wird immer **über den KSEM** gelesen und gesteuert, nie direkt.
 
-## 🚀 Features
+## In drei Schritten einrichten
 
-- ✅ Local authentication with password  
-- ✅ REST API communication for configuration and status  
-- ✅ WebSocket subscription for live charging data  
-- ✅ Sensor entities:  
-  - Charging state, phases, current, voltage, power  
-  - Wallbox device info  
-  - Energy and load data  
-- ✅ Control entities:  
-  - Charging mode (`net`, `pv`, `hybrid`, `locked`)  
-  - Phase switching (`1-phase`, `3-phase`, `auto`)  
-  - Battery usage toggle  
-  - Minimum PV / charging power quota (adjustable)  
-- 🔄 Automatic updates from WebSocket for live control values  
-- 🔜 Future: Energy dashboard support  
+1. **KSEM vorbereiten:** in seiner Weboberfläche unter *Modbus-Einstellungen → Modbus TCP* den Slave einschalten, die Verschlüsselung (TLS) **aus** lassen.
+2. **Integration installieren:** dieses Repository als benutzerdefiniertes Repository vom Typ *Integration* hinzufügen, herunterladen und Home Assistant neu starten.
 
----
+   [![Repository in Home Assistant öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MeisterTR&repository=ha-kostal-smartmeter&category=Integration)
+3. **Einrichten:** *Einstellungen → Geräte & Dienste*, den gefundenen KSEM wählen oder *Integration hinzufügen → Kostal Smartmeter*. Gebraucht wird das Passwort der KSEM-Weboberfläche.
 
+Mit mehr Details: [Einrichten](docs/Einrichtung.md).
 
-```text
-MIT License
+## Update von 0.4.0
 
-Copyright (c) 2025 MeisterTR
+> [!IMPORTANT]
+> Entitäts-IDs und Verlauf bleiben erhalten. Automationen, die **Zustände der Wallbox** vergleichen, müssen aber angepasst werden:
+> - **Lademodus:** `Lock Mode` → `lock`, `Power Mode` → `power`, `Solar Pure Mode` → `solar_pure`, `Solar Plus Mode` → `solar_plus`
+> - **Phasenumschaltung:** `3 Phasen` → `three_phases`, `1 Phase` → `one_phase`, `Automatisch` → `automatic`
+> - **Wallbox-Status:** zum Beispiel `Ladend` → `charging`, `Verbunden` → `connected`, `Offline` → `no_vehicle`
+> - **Min. Ladeleistung** ist jetzt eine Auswahl mit vier Stufen statt einer Zahl.
+>
+> In der Oberfläche stehen weiter übersetzte Namen. Alle Änderungen: [CHANGELOG](CHANGELOG.md).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## Sicherheit
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+> [!WARNING]
+> **Inoffizielle Integration, nicht von KOSTAL. Nutzung auf eigene Gefahr, ohne Gewähr.**
+> - **Phasenumschaltung:** Laut KOSTAL vertragen manche Fahrzeuge das Umschalten während des Ladens nicht und können Schaden nehmen. Vor *Automatisch* beim Fahrzeughersteller nachfragen.
+> - Der KSEM spricht nur unverschlüsseltes HTTP und Modbus. Er gehört ins Heimnetz, nicht ins Internet.
+> - Die Integration ersetzt keinen Überlastschutz. Die Grenzwerte gehören in den KSEM.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
+## So hängt alles zusammen
+
+```mermaid
+flowchart LR
+    NETZ["Netzanschluss"] --- KSEM["KOSTAL Smart Energy Meter"]
+    WR["Wechselrichter, Batterie"] --- KSEM
+    KSEM <--> WB["ENECTOR-Wallbox"]
+    KSEM -->|"Modbus TCP, alle 10 s"| HA["Home Assistant"]
+    KSEM <-->|"REST, alle 30 s"| HA
+    KSEM -->|"WebSocket, Lademodus sofort"| HA
+```
+
+## Mitgemacht haben
+
+Version 0.5.0 führt die Arbeit aus mehreren Forks zusammen. Danke an:
+
+- [@nbrass](https://github.com/nbrass): große Überarbeitung mit Tests, Übersetzungen und Anpassung an Firmware 2.8.1
+- [@HenrikSte](https://github.com/HenrikSte): EVSE-Status, Ströme je Phase, Ladedauer
+- [@jhaake2308](https://github.com/jhaake2308): Schnittstelle für das zeitbasierte Laden
+- [@enra64](https://github.com/enra64): Phasenumschaltung, die wirklich umschaltet
+- [@majestro84](https://github.com/majestro84): Ladepause und korrektes Lesen der Modbus-Blöcke
+- [@nightrunner59](https://github.com/nightrunner59) und [@SAY-5](https://github.com/SAY-5): Korrekturen für neue Home-Assistant-Versionen und fehlende Werte
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE). KOSTAL und ENECTOR sind Marken der KOSTAL-Gruppe, das Icon ist kein KOSTAL-Logo.

@@ -1,0 +1,8 @@
+[
+  {
+    "label": "Wallbox",
+    "uuid": "0b6bef8f-c578-4ab3-9ce2-a05418f7ca3",
+    "state": "stateFinishedSubStateChargingEnabled",
+    "model": "ac-3_7_11"
+  }
+]

@@ -1,0 +1,9 @@
+set_timebased_charge:
+  fields:
+    windows:
+      required: true
+      example: '[{"weekday": ["mon", "tue"], "start": "22:00", "end": "05:00", "mode": "power"}]'
+      selector:
+        object:
+
+clear_timebased_charge:

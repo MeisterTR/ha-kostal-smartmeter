@@ -1,0 +1,397 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "title": "Kostal Smart Energy Meter",
+        "data": {
+          "host": "Host",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname des KSEM, z. B. 192.168.1.60",
+          "password": "Passwort der KSEM-Weboberfläche (Benutzer admin)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Kostal Smart Energy Meter",
+        "description": "{name} unter {host} einrichten?",
+        "data": {
+          "password": "Passwort"
+        },
+        "data_description": {
+          "password": "Passwort der KSEM-Weboberfläche (Benutzer admin)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "KSEM-Passwort neu eingeben",
+        "description": "Der KSEM unter {host} hat das gespeicherte Passwort abgelehnt. Gib das aktuelle Passwort seiner Weboberfläche ein.",
+        "data": {
+          "password": "Passwort"
+        },
+        "data_description": {
+          "password": "Passwort der KSEM-Weboberfläche (Benutzer admin)"
+        }
+      },
+      "reconfigure": {
+        "title": "Kostal Smart Energy Meter",
+        "data": {
+          "host": "Host",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname des KSEM, z. B. 192.168.1.60",
+          "password": "Passwort der KSEM-Weboberfläche (Benutzer admin)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "invalid_auth": "Ungültige Anmeldedaten",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Gerät ist bereits eingerichtet",
+      "not_ipv4_address": "Nur IPv4-Adressen werden unterstützt",
+      "reauth_successful": "Erneute Anmeldung erfolgreich",
+      "reconfigure_successful": "Neukonfiguration erfolgreich",
+      "wrong_device": "Das ist ein anderer KSEM (andere Seriennummer) als der eingerichtete"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Lädt"
+      },
+      "vehicle_connected": {
+        "name": "Fahrzeug verbunden"
+      }
+    },
+    "number": {
+      "min_pv_power": {
+        "name": "Min. PV-Leistung"
+      }
+    },
+    "select": {
+      "charge_mode": {
+        "name": "Lademodus",
+        "state": {
+          "lock": "Lock Mode",
+          "power": "Power Mode",
+          "solar_pure": "Solar Pure Mode",
+          "solar_plus": "Solar Plus Mode"
+        }
+      },
+      "min_charging_power": {
+        "name": "Mindestladeleistung",
+        "state": {
+          "minimum": "Minimum",
+          "percent_50": "50 %",
+          "percent_75": "75 %",
+          "maximum": "Maximum"
+        }
+      },
+      "phase_switching": {
+        "name": "Phasenumschaltung",
+        "state": {
+          "three_phases": "3 Phasen",
+          "one_phase": "1 Phase",
+          "automatic": "Automatisch"
+        }
+      }
+    },
+    "sensor": {
+      "active_charge_mode": {
+        "name": "Aktiver Lademodus",
+        "state": {
+          "none": "Keine Komfortfunktionen",
+          "lock": "Lock Mode",
+          "power": "Power Mode",
+          "solar_pure": "Solar Pure Mode",
+          "solar_plus": "Solar Plus Mode",
+          "time": "Time Mode"
+        }
+      },
+      "active_energy_export": {
+        "name": "Wirkenergie Einspeisung"
+      },
+      "active_energy_export_phase": {
+        "name": "Wirkenergie Einspeisung {phase}"
+      },
+      "active_energy_import": {
+        "name": "Wirkenergie Bezug"
+      },
+      "active_energy_import_phase": {
+        "name": "Wirkenergie Bezug {phase}"
+      },
+      "active_power_export": {
+        "name": "Wirkleistung Einspeisung"
+      },
+      "active_power_export_phase": {
+        "name": "Wirkleistung Einspeisung {phase}"
+      },
+      "active_power_import": {
+        "name": "Wirkleistung Bezug"
+      },
+      "active_power_import_phase": {
+        "name": "Wirkleistung Bezug {phase}"
+      },
+      "apparent_energy_export": {
+        "name": "Scheinenergie Einspeisung"
+      },
+      "apparent_energy_export_phase": {
+        "name": "Scheinenergie Einspeisung {phase}"
+      },
+      "apparent_energy_import": {
+        "name": "Scheinenergie Bezug"
+      },
+      "apparent_energy_import_phase": {
+        "name": "Scheinenergie Bezug {phase}"
+      },
+      "apparent_power_export": {
+        "name": "Scheinleistung Einspeisung"
+      },
+      "apparent_power_export_phase": {
+        "name": "Scheinleistung Einspeisung {phase}"
+      },
+      "apparent_power_import": {
+        "name": "Scheinleistung Bezug"
+      },
+      "apparent_power_import_phase": {
+        "name": "Scheinleistung Bezug {phase}"
+      },
+      "available_charging_power": {
+        "name": "Verfügbare Ladeleistung"
+      },
+      "charged_energy": {
+        "name": "Geladene Energie"
+      },
+      "charging_current_phase": {
+        "name": "Ladestrom {phase}"
+      },
+      "charging_power": {
+        "name": "Ladeleistung"
+      },
+      "charging_power_phase": {
+        "name": "Ladeleistung {phase}"
+      },
+      "cpu_load": {
+        "name": "CPU-Last"
+      },
+      "cpu_temperature": {
+        "name": "CPU-Temperatur"
+      },
+      "current_phase": {
+        "name": "Strom {phase}"
+      },
+      "curtailment_active": {
+        "name": "Abregelung aktiv"
+      },
+      "error_code": {
+        "name": "Fehlercode"
+      },
+      "evse_status": {
+        "name": "EVSE-Status",
+        "state": {
+          "unknown": "Unbekannt",
+          "no_vehicle": "Kein Fahrzeug",
+          "finished_charging_enabled": "Beendet, mit Ladefreigabe",
+          "finished_charging_disabled": "Beendet, ohne Ladefreigabe",
+          "charging": "Lädt",
+          "probing": "Initialisierung",
+          "paused_control": "Pausiert (Regelung)",
+          "paused_external": "Pausiert (extern)",
+          "paused_manual": "Pausiert (manuell)",
+          "paused_awaiting_charge": "Pausiert (wartet auf Ladebeginn)",
+          "paused_awaiting_probing": "Pausiert (wartet auf Initialisierung)",
+          "paused_lock_mode": "Pausiert (Lock Mode)",
+          "error_evse": "Fehler (Wallbox)",
+          "error_communication": "Fehler (Kommunikation)",
+          "error_internal": "Fehler (intern)",
+          "paused": "Pausiert",
+          "error": "Fehler"
+        }
+      },
+      "flash_app_free": {
+        "name": "Flash App frei"
+      },
+      "flash_app_total": {
+        "name": "Flash App gesamt"
+      },
+      "flash_data_free": {
+        "name": "Flash Daten frei"
+      },
+      "flash_data_total": {
+        "name": "Flash Daten gesamt"
+      },
+      "grid_power_total": {
+        "name": "Netzleistung gesamt"
+      },
+      "home_consumption": {
+        "name": "Hausverbrauch"
+      },
+      "home_consumption_from_battery": {
+        "name": "Hausverbrauch aus Batterie"
+      },
+      "home_consumption_from_grid": {
+        "name": "Hausverbrauch aus Netz"
+      },
+      "home_consumption_from_pv": {
+        "name": "Hausverbrauch aus PV"
+      },
+      "max_charging_current_limit_phase": {
+        "name": "Ladestrombegrenzung {phase}"
+      },
+      "maximum_supported_current": {
+        "name": "Maximaler Strom der Wallbox"
+      },
+      "minimum_active_power_import": {
+        "name": "Minimale Wirkleistung Bezug"
+      },
+      "power_factor": {
+        "name": "Leistungsfaktor"
+      },
+      "power_factor_phase": {
+        "name": "Leistungsfaktor {phase}"
+      },
+      "ram_free": {
+        "name": "RAM frei"
+      },
+      "ram_total": {
+        "name": "RAM gesamt"
+      },
+      "reactive_energy_export": {
+        "name": "Blindenergie Einspeisung"
+      },
+      "reactive_energy_export_phase": {
+        "name": "Blindenergie Einspeisung {phase}"
+      },
+      "reactive_energy_import": {
+        "name": "Blindenergie Bezug"
+      },
+      "reactive_energy_import_phase": {
+        "name": "Blindenergie Bezug {phase}"
+      },
+      "reactive_power_export": {
+        "name": "Blindleistung Einspeisung"
+      },
+      "reactive_power_export_phase": {
+        "name": "Blindleistung Einspeisung {phase}"
+      },
+      "reactive_power_import": {
+        "name": "Blindleistung Bezug"
+      },
+      "reactive_power_import_phase": {
+        "name": "Blindleistung Bezug {phase}"
+      },
+      "session_duration": {
+        "name": "Ladedauer"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "unknown": "Unbekannt",
+          "no_vehicle": "Kein Fahrzeug",
+          "connected": "Verbunden",
+          "paused": "Pausiert",
+          "probing": "Initialisierung",
+          "charging": "Lädt",
+          "communication_error": "Kommunikationsfehler",
+          "service_mode": "Servicemodus"
+        }
+      },
+      "sum_battery_charge_discharge_dc": {
+        "name": "Summe Batterie Laden/Entladen DC"
+      },
+      "sum_inverter_control_values": {
+        "name": "Summe Regelwerte Wechselrichter"
+      },
+      "sum_output_inverter_ac": {
+        "name": "Summe Ausgang Wechselrichter AC"
+      },
+      "sum_pv_power_inverter_dc": {
+        "name": "Summe PV-Leistung Wechselrichter DC"
+      },
+      "sum_wallbox_charge_power_battery": {
+        "name": "Summe Wallbox-Ladeleistung Batterie"
+      },
+      "sum_wallbox_charge_power_grid": {
+        "name": "Summe Wallbox-Ladeleistung Netz"
+      },
+      "sum_wallbox_charge_power_pv": {
+        "name": "Summe Wallbox-Ladeleistung PV"
+      },
+      "sum_wallbox_charge_power_total": {
+        "name": "Summe Wallbox-Ladeleistung gesamt"
+      },
+      "supply_frequency": {
+        "name": "Netzfrequenz"
+      },
+      "system_state_of_charge": {
+        "name": "Ladezustand System"
+      },
+      "voltage_phase": {
+        "name": "Spannung {phase}"
+      },
+      "wallbox_state": {
+        "name": "Rohzustand"
+      }
+    },
+    "switch": {
+      "battery_usage_during_pv": {
+        "name": "Batterienutzung bei PV"
+      },
+      "pause_charging": {
+        "name": "Laden pausieren"
+      }
+    }
+  },
+  "exceptions": {
+    "battery_has_priority": {
+      "message": "Die Hausbatterie steht in der Prioritätenliste des KSEM vor der Wallbox. Die Wallbox darf die Batterie nur nutzen, wenn sie davor steht. Die Reihenfolge lässt sich auf der Wallbox-Seite des KSEM ändern."
+    },
+    "cannot_connect": {
+      "message": "Keine Verbindung zum KSEM unter {host}"
+    },
+    "charge_mode_unknown": {
+      "message": "Der aktuelle Lademodus ist noch nicht bekannt (keine Daten vom KSEM-WebSocket). Der Wert wurde nicht gesendet, damit der Lademodus nicht überschrieben wird. Bitte gleich noch einmal versuchen."
+    },
+    "command_failed": {
+      "message": "Der KSEM hat den Befehl nicht angenommen: {error}"
+    },
+    "invalid_auth": {
+      "message": "Der KSEM hat das Passwort abgelehnt. Bitte das aktuelle Passwort unter Einstellungen → Geräte & Dienste eingeben."
+    },
+    "modbus_failed": {
+      "message": "Fehler beim Lesen des KSEM über Modbus TCP: {error}"
+    },
+    "not_one_ksem": {
+      "message": "Diese Aktion braucht genau einen eingerichteten und erreichbaren KSEM."
+    },
+    "solar_plus_not_active": {
+      "message": "Der KSEM nimmt diesen Wert nur an, während der Solar Plus Mode aktiv ist. Bitte zuerst den Solar Plus Mode wählen und dann den Wert ändern. Der KSEM merkt ihn sich fürs nächste Mal."
+    },
+    "update_failed": {
+      "message": "Fehler beim Lesen der KSEM-Daten: {error}"
+    },
+    "wallbox_list_failed": {
+      "message": "Fehler beim Lesen der Wallbox-Liste vom KSEM: {error}"
+    }
+  },
+  "services": {
+    "set_timebased_charge": {
+      "name": "Ladeplan setzen",
+      "description": "Schreibt den Wochenplan (Time Mode) der Wallbox. Er ersetzt den bisherigen und wiederholt sich jede Woche. Außerhalb der Zeitfenster lädt die Wallbox nicht.",
+      "fields": {
+        "windows": {
+          "name": "Ladefenster",
+          "description": "Liste von Fenstern mit start und end (volle Stunden, auch über Mitternacht), weekday (mon bis sun, Standard: jeden Tag) und mode (power, solar_pure oder solar_plus, Standard: power)."
+        }
+      }
+    },
+    "clear_timebased_charge": {
+      "name": "Ladeplan löschen",
+      "description": "Löscht den Wochenplan und wählt den Lock Mode. Die Wallbox lädt dann erst wieder, wenn ein anderer Lademodus gewählt wird."
+    }
+  }
+}

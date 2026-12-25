@@ -1,0 +1,10 @@
+# Pinned to the versions the tests and snapshots were made with; update on
+# purpose (pytest-homeassistant-custom-component brings Home Assistant).
+pytest-homeassistant-custom-component==0.13.375
+# Home Assistant pins habluetooth only in package_constraints.txt, which pip
+# ignores; habluetooth 10 removed recover_adapter, which the test plugin
+# patches for every test. Keep in step with HA when updating the line above.
+habluetooth==7.1.2
+pytest-cov==7.1.0
+pymodbus>=3.7.0
+ruff==0.17.6

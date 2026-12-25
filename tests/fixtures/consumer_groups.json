@@ -1,0 +1,17 @@
+{
+  "allowsUserPrioritization": false,
+  "consumerGroups": [
+    {
+      "type": "DEVICE_TYPE_ELECTRIC_VEHICLE",
+      "can_use_battery": true,
+      "use_battery": true,
+      "priority": 0
+    },
+    {
+      "type": "DEVICE_TYPE_BATTERY",
+      "can_use_battery": false,
+      "use_battery": false,
+      "priority": 1
+    }
+  ]
+}

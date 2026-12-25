@@ -1,0 +1,10 @@
+{
+  "CpuLoad": 12,
+  "CpuTemp": 48,
+  "RamFree": 120000,
+  "RamTotal": 512000,
+  "FlashAppFree": 1000000,
+  "FlashAppTotal": 4000000,
+  "FlashDataFree": 2000000,
+  "FlashDataTotal": 8000000
+}

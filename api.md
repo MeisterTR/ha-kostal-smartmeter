@@ -235,9 +235,15 @@
       "minpvpowerquota": 30,                 // in %, minimale PV-Leistung (Hybrid-Modus)
       "lastminchargingpowerquota": 100,      // in %, zuletzt verwendete Ladeleistung
       "lastminpvpowerquota": 30,             // in %, zuletzt verwendete PV-Leistung
-      "controlledby": 0                      // 0 = intern gesteuert, 1 = extern gesteuert
+      "controlledby": 0                      // 0 = von Hand, 1 = Time Mode, 2 = Tarif
     }
     ```  
+- Die Quoten gelten nur im Modus `hybrid`. Die KSEM-Oberfläche (2.8.1) schreibt bei `lock` und `grid`
+  für beide Quoten 0, bei `pv` `mincharginpowerquota` 0 und `minpvpowerquota` 100. Die Werte für `hybrid`
+  stehen dann in den `last…`-Feldern und werden beim Wechsel zurück auf `hybrid` von dort genommen.  
+- Die `last…`-Felder führt der KSEM selbst: Werte aus dem Aufruf ignoriert er (Programmcode 2.8.1; am
+  Gerät sprang ein im Lock Mode gesetzter Wert zurück, 17.12.2026). Quoten übernimmt er nur, wenn `hybrid`
+  schon aktiv ist **und** der Aufruf wieder `hybrid` enthält, nicht schon beim Wechsel dorthin.
 - **Response:**  
     HTTP 204 No Content  
 
@@ -422,11 +428,11 @@
       "OverloadProtectionActive": true,  // boolean
       "GridPowerLimit": {
         "Active": false,  // boolean
-        "Power": 0        // in W
+        "Power": 0        // in mW (laut KSEM-Oberfläche 2.8.1)
       },
       "PVPowerLimit": {
         "Active": false,  // boolean
-        "Power": 0        // in W
+        "Power": 0        // Einheit nicht bestätigt, vermutlich ebenfalls mW
       }
     }
     ```  
@@ -488,8 +494,48 @@
     }
     ```
 
-## Kostal Batterie-Nutzung bei Solar Pure
-- Kurzbeschreibung: Aktivieren oder Deaktivieren der Batterienutzung im Solar Pure-Modus.  
+## Flow-Control Verbrauchergruppen (Priorität und Batterienutzung)
+- Kurzbeschreibung: Priorität von Wallbox und Hausbatterie sowie Batterienutzung der Wallbox. Aus der
+  Oberfläche der Firmware 2.8.1 gelesen; ab welcher Version es den Dienst gibt, ist nicht bekannt.  
+- **Methode:** GET  
+- **Pfad:** `/api/flow-control/limit-receiver-groups`  
+- **Header:**  
+    `Authorization: Bearer <token>`  
+- **Response:**  
+    ```json
+    {
+      "allowsUserPrioritization": false,          // boolean, Reihenfolge änderbar (Batterie steuerbar)
+      "consumerGroups": [
+        {
+          "type": "DEVICE_TYPE_ELECTRIC_VEHICLE", // oder "DEVICE_TYPE_BATTERY"
+          "can_use_battery": true,                // boolean, Einstellung wird angeboten
+          "use_battery": false,                   // boolean, Batterienutzung erlaubt
+          "priority": 0                           // integer, kleinere Zahl = zuerst versorgt
+        }
+      ]
+    }
+    ```  
+- Die Reihenfolge ändert `PUT /api/flow-control/config/priority` mit `[{"type": …, "priority": …}]`, nur
+  wenn `allowsUserPrioritization` gesetzt ist. Steht dann die Batterie vor der Wallbox, sperrt die
+  KSEM-Oberfläche die Batterienutzung der Wallbox.  
+
+## Flow-Control Batterienutzung der Wallbox
+- Kurzbeschreibung: Erlaubt oder verbietet der Wallbox die Nutzung der Hausbatterie.  
+- **Methode:** PUT  
+- **Pfad:** `/api/flow-control/config/battery-usage`  
+- **Header:**  
+    `Authorization: Bearer <token>`  
+- **Request Body:**  
+    ```json
+    {
+      "type": "DEVICE_TYPE_ELECTRIC_VEHICLE",
+      "use_battery": true
+    }
+    ```  
+
+## Kostal Batterie-Nutzung bei Solar Pure (veraltet)
+- Kurzbeschreibung: Aktivieren oder Deaktivieren der Batterienutzung im Solar Pure-Modus. Firmware 2.8.1
+  speichert den Wert noch, wertet ihn aber nicht mehr aus (am Gerät bestätigt, 17.12.2026).  
 - **Methode:** PUT  
 - **Pfad:** `/api/kostal-energyflow/configuration/batteryusage`  
 - **Header:**  

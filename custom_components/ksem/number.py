@@ -1,162 +1,108 @@
-import logging
+"""PV power quota of the Solar Plus charge mode.
+
+The minimum charging power is a select (see select.py): the KSEM only
+accepts four steps.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
 from homeassistant.components.number import NumberEntity
+from homeassistant.const import PERCENTAGE, EntityCategory
+from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
-from .const import DOMAIN
-from .helper import first_evse_from_coordinator  # <— Single-WB Helfer
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-_LOGGER = logging.getLogger(__name__)
+from .api import KsemClient, solar_plus_quotas
+from .coordinator import KsemConfigEntry, KsemWallboxCoordinator
+from .entity import KsemWallboxEntity, ksem_command
+from .helper import first_evse_from_coordinator, setup_wallbox_entities
+
+# Writes go to one device: one at a time
+PARALLEL_UPDATES = 1
 
 
-async def async_setup_entry(hass, entry, async_add_entities):
-    data = hass.data[DOMAIN][entry.entry_id]
-    client = data["client"]
-    wallbox_coord = data.get("wallbox_coordinator")
-    device_info_from_sensor = data.get("wallbox_device_info")
-    last_ws_data = data.get("last_chargemode", {}) or {}
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: KsemConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
+    """Set up the quota numbers."""
+    data = entry.runtime_data
 
-    from .helper import (
-        first_evse_from_coordinator,
-    )  # sicherstellen, dass der Import stimmt
-
-    entities_created = False  # <- NEU: verhindert doppelte Anlage
-
-    def _build_wb_device_info(wb: dict) -> DeviceInfo:
-        uuid = wb.get("uuid")
-        label = wb.get("label", "Wallbox")
-        model = wb.get("model", "")
-        details = wb.get("details") or {}
-        serial = details.get("serial", uuid)
-        version = details.get("version", "")
-        return DeviceInfo(
-            identifiers={(DOMAIN, f"wallbox-{uuid}")},
-            name=f"Wallbox {label}",
-            model=model,
-            serial_number=serial,
-            sw_version=version,
-            manufacturer="Kostal",
+    def _entities(_wb: dict, device_info: DeviceInfo) -> list[KsemQuotaNumber]:
+        min_pv = KsemQuotaNumber(
+            data.wallbox,
+            data.client,
+            device_info,
+            f"{entry.entry_id}_ksem_minpvpowerquota",
+            key="minpvpowerquota",
+            translation_key="min_pv_power",
+            # 0-100 % in steps of 10 (Modbus register 41170)
+            step=10,
+            initial=solar_plus_quotas(data.client.last_chargemode)[1],
         )
+        # select.py pushes WebSocket updates into it
+        data.quota_entities["minpv"] = min_pv
+        return [min_pv]
 
-    async def _create_entities_if_possible():
-        nonlocal entities_created
-        if entities_created:
-            return  # schon erzeugt
-        wb = first_evse_from_coordinator(wallbox_coord)
-        if not wb:
-            return  # (noch) keine WB sichtbar
-
-        wb_device_info = device_info_from_sensor or _build_wb_device_info(wb)
-
-        entity1 = MinPvPowerQuota(
-            client=client,
-            device_info=wb_device_info,
-            initial=last_ws_data.get("minpvpowerquota", 0),
-            entry_id=entry.entry_id,
-            wallbox_coord=wallbox_coord,
-        )
-        entity2 = MinChargingPowerQuota(
-            client=client,
-            device_info=wb_device_info,
-            initial=last_ws_data.get("mincharginpowerquota", 0),
-            entry_id=entry.entry_id,
-            wallbox_coord=wallbox_coord,
-        )
-
-        async_add_entities([entity1, entity2])
-        hass.data[DOMAIN][entry.entry_id]["quota_entities"] = {
-            "minpv": entity1,
-            "mincharge": entity2,
-        }
-        entities_created = True  # <- markiert als fertig
-
-    # 1) Sofort versuchen
-    await _create_entities_if_possible()
-
-    # 2) Später nachziehen, aber ohne doppelt zu feuern
-    if wallbox_coord and not entities_created:
-
-        def _wb_listener():
-            hass.async_create_task(_create_entities_if_possible())
-
-        wallbox_coord.async_add_listener(_wb_listener)
+    setup_wallbox_entities(entry, _entities, async_add_entities)
 
 
-class _WBAvailableMixin:
-    """Macht Entities automatisch 'unavailable', wenn die (eine) Wallbox offline ist."""
+class KsemQuotaNumber(KsemWallboxEntity, NumberEntity):
+    """Quota of the hybrid charge mode in percent.
 
-    def __init__(self, wallbox_coord):
-        self._wallbox_coord = wallbox_coord
+    The value comes from the charge mode WebSocket (see select.py); the
+    coordinator only drives availability. Until the first WebSocket message
+    the value is unknown instead of a misleading 0.
+    """
+
+    _attr_native_min_value = 0
+    _attr_native_max_value = 100
+    _attr_native_unit_of_measurement = PERCENTAGE
+    # Set once, not in daily use: kept out of the controls of auto dashboards
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(
+        self,
+        coordinator: KsemWallboxCoordinator,
+        client: KsemClient,
+        device_info: DeviceInfo,
+        unique_id: str,
+        *,
+        key: str,
+        translation_key: str,
+        step: int,
+        initial: Any,
+    ) -> None:
+        super().__init__(coordinator, device_info, unique_id)
+        self._client = client
+        self._key = key
+        self._attr_translation_key = translation_key
+        self._attr_native_step = step
+        self._value = int(initial) if initial is not None else None
 
     @property
     def available(self) -> bool:
-        if not self._wallbox_coord or not self._wallbox_coord.last_update_success:
+        if not super().available:
             return False
-        wb = first_evse_from_coordinator(self._wallbox_coord)
+        wb = first_evse_from_coordinator(self.coordinator)
         return bool(wb and wb.get("available", True))
 
-
-class MinPvPowerQuota(_WBAvailableMixin, NumberEntity):
-    def __init__(
-        self, client, device_info: DeviceInfo, initial, entry_id, wallbox_coord
-    ):
-        _WBAvailableMixin.__init__(self, wallbox_coord)
-        self._entry_id = entry_id
-        self._client = client
-        self._attr_name = "Min PV Power"
-        self._attr_unique_id = f"{entry_id}_ksem_minpvpowerquota"
-        self._attr_device_info = device_info
-        self._attr_native_min_value = 0
-        self._attr_native_max_value = 100
-        self._attr_native_step = 10
-        self._value = int(initial or 0)
-
     @property
-    def native_value(self):
+    def native_value(self) -> int | None:
         return self._value
 
-    async def async_set_native_value(self, value: float):
-        await self._client.set_charge_mode(
-            mode=None,
-            minpvpowerquota=int(value),
-            mincharginpowerquota=None,
-            entry_id=self._entry_id,
-        )
+    @ksem_command
+    async def async_set_native_value(self, value: float) -> None:
+        # Refused with ChargeModeUnknown while the charge mode is not known,
+        # with SolarPlusNotActive in the other modes
+        await self._client.set_charge_mode(**{self._key: int(value)})
         self._value = int(value)
         self.async_write_ha_state()
 
-    def update_value(self, value: int):
+    def update_value(self, value: Any) -> None:
         self._value = int(value)
-        self.async_write_ha_state()
-
-
-class MinChargingPowerQuota(_WBAvailableMixin, NumberEntity):
-    def __init__(
-        self, client, device_info: DeviceInfo, initial, entry_id, wallbox_coord
-    ):
-        _WBAvailableMixin.__init__(self, wallbox_coord)
-        self._entry_id = entry_id
-        self._client = client
-        self._attr_name = "Min Charging Power"
-        self._attr_unique_id = f"{entry_id}_ksem_mincharginpowerquota"
-        self._attr_device_info = device_info
-        self._attr_native_min_value = 0
-        self._attr_native_max_value = 100
-        self._attr_native_step = 25
-        self._value = int(initial or 0)
-
-    @property
-    def native_value(self):
-        return self._value
-
-    async def async_set_native_value(self, value: float):
-        await self._client.set_charge_mode(
-            mode=None,
-            mincharginpowerquota=int(value),
-            minpvpowerquota=None,
-            entry_id=self._entry_id,
-        )
-        self._value = int(value)
-        self.async_write_ha_state()
-
-    def update_value(self, value: int):
-        self._value = int(value)
-        self.async_write_ha_state()
+        if self.hass:  # WebSocket may deliver before the entity is added
+            self.async_write_ha_state()

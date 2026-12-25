@@ -1,0 +1,7 @@
+{
+  "CurtailmentSetpoint": {"total": 48000, "l1": 16000, "l2": 16000, "l3": 16000},
+  "EvChargingPower": {"total": 6900000, "l1": 2300000, "l2": 2300000, "l3": 2300000},
+  "GridPowerLimit": {"Power": 11000, "Active": false},
+  "PVPowerLimit": {"Power": 4200, "Active": true},
+  "OverloadProtectionActive": false
+}

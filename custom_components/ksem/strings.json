@@ -1,0 +1,397 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "title": "Kostal Smart Energy Meter",
+        "data": {
+          "host": "Host",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or host name of the KSEM, e.g. 192.168.1.60",
+          "password": "Password of the KSEM web interface (user admin)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Kostal Smart Energy Meter",
+        "description": "Set up the {name} at {host}?",
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "Password of the KSEM web interface (user admin)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter the KSEM password",
+        "description": "The KSEM at {host} rejected the stored password. Enter the current password of its web interface.",
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "Password of the KSEM web interface (user admin)"
+        }
+      },
+      "reconfigure": {
+        "title": "Kostal Smart Energy Meter",
+        "data": {
+          "host": "Host",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or host name of the KSEM, e.g. 192.168.1.60",
+          "password": "Password of the KSEM web interface (user admin)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "not_ipv4_address": "Only IPv4 addresses are supported",
+      "reauth_successful": "Re-authentication was successful",
+      "reconfigure_successful": "Re-configuration was successful",
+      "wrong_device": "This is a different KSEM (other serial number) than the configured one"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": {
+        "name": "Charging"
+      },
+      "vehicle_connected": {
+        "name": "Vehicle connected"
+      }
+    },
+    "number": {
+      "min_pv_power": {
+        "name": "Min PV power"
+      }
+    },
+    "select": {
+      "charge_mode": {
+        "name": "Charge mode",
+        "state": {
+          "lock": "Lock Mode",
+          "power": "Power Mode",
+          "solar_pure": "Solar Pure Mode",
+          "solar_plus": "Solar Plus Mode"
+        }
+      },
+      "min_charging_power": {
+        "name": "Min charging power",
+        "state": {
+          "minimum": "Minimum",
+          "percent_50": "50 %",
+          "percent_75": "75 %",
+          "maximum": "Maximum"
+        }
+      },
+      "phase_switching": {
+        "name": "Phase switching",
+        "state": {
+          "three_phases": "3 phases",
+          "one_phase": "1 phase",
+          "automatic": "Automatic"
+        }
+      }
+    },
+    "sensor": {
+      "active_charge_mode": {
+        "name": "Active charge mode",
+        "state": {
+          "none": "No comfort functions",
+          "lock": "Lock Mode",
+          "power": "Power Mode",
+          "solar_pure": "Solar Pure Mode",
+          "solar_plus": "Solar Plus Mode",
+          "time": "Time Mode"
+        }
+      },
+      "active_energy_export": {
+        "name": "Active energy export"
+      },
+      "active_energy_export_phase": {
+        "name": "Active energy export {phase}"
+      },
+      "active_energy_import": {
+        "name": "Active energy import"
+      },
+      "active_energy_import_phase": {
+        "name": "Active energy import {phase}"
+      },
+      "active_power_export": {
+        "name": "Active power export"
+      },
+      "active_power_export_phase": {
+        "name": "Active power export {phase}"
+      },
+      "active_power_import": {
+        "name": "Active power import"
+      },
+      "active_power_import_phase": {
+        "name": "Active power import {phase}"
+      },
+      "apparent_energy_export": {
+        "name": "Apparent energy export"
+      },
+      "apparent_energy_export_phase": {
+        "name": "Apparent energy export {phase}"
+      },
+      "apparent_energy_import": {
+        "name": "Apparent energy import"
+      },
+      "apparent_energy_import_phase": {
+        "name": "Apparent energy import {phase}"
+      },
+      "apparent_power_export": {
+        "name": "Apparent power export"
+      },
+      "apparent_power_export_phase": {
+        "name": "Apparent power export {phase}"
+      },
+      "apparent_power_import": {
+        "name": "Apparent power import"
+      },
+      "apparent_power_import_phase": {
+        "name": "Apparent power import {phase}"
+      },
+      "available_charging_power": {
+        "name": "Available charging power"
+      },
+      "charged_energy": {
+        "name": "Charged energy"
+      },
+      "charging_current_phase": {
+        "name": "Charging current {phase}"
+      },
+      "charging_power": {
+        "name": "Charging power"
+      },
+      "charging_power_phase": {
+        "name": "Charging power {phase}"
+      },
+      "cpu_load": {
+        "name": "CPU load"
+      },
+      "cpu_temperature": {
+        "name": "CPU temperature"
+      },
+      "current_phase": {
+        "name": "Current {phase}"
+      },
+      "curtailment_active": {
+        "name": "Curtailment active"
+      },
+      "error_code": {
+        "name": "Error code"
+      },
+      "evse_status": {
+        "name": "EVSE status",
+        "state": {
+          "unknown": "Unknown",
+          "no_vehicle": "No vehicle",
+          "finished_charging_enabled": "Finished, charging enabled",
+          "finished_charging_disabled": "Finished, charging disabled",
+          "charging": "Charging",
+          "probing": "Probing",
+          "paused_control": "Paused (control)",
+          "paused_external": "Paused (external)",
+          "paused_manual": "Paused (manual)",
+          "paused_awaiting_charge": "Paused (awaiting charge start)",
+          "paused_awaiting_probing": "Paused (awaiting probing)",
+          "paused_lock_mode": "Paused (Lock Mode)",
+          "error_evse": "Error (wallbox)",
+          "error_communication": "Error (communication)",
+          "error_internal": "Error (internal)",
+          "paused": "Paused",
+          "error": "Error"
+        }
+      },
+      "flash_app_free": {
+        "name": "Flash app free"
+      },
+      "flash_app_total": {
+        "name": "Flash app total"
+      },
+      "flash_data_free": {
+        "name": "Flash data free"
+      },
+      "flash_data_total": {
+        "name": "Flash data total"
+      },
+      "grid_power_total": {
+        "name": "Grid power total"
+      },
+      "home_consumption": {
+        "name": "Home consumption"
+      },
+      "home_consumption_from_battery": {
+        "name": "Home consumption from battery"
+      },
+      "home_consumption_from_grid": {
+        "name": "Home consumption from grid"
+      },
+      "home_consumption_from_pv": {
+        "name": "Home consumption from PV"
+      },
+      "max_charging_current_limit_phase": {
+        "name": "Max charging current limit {phase}"
+      },
+      "maximum_supported_current": {
+        "name": "Maximum supported current"
+      },
+      "minimum_active_power_import": {
+        "name": "Minimum active power import"
+      },
+      "power_factor": {
+        "name": "Power factor"
+      },
+      "power_factor_phase": {
+        "name": "Power factor {phase}"
+      },
+      "ram_free": {
+        "name": "RAM free"
+      },
+      "ram_total": {
+        "name": "RAM total"
+      },
+      "reactive_energy_export": {
+        "name": "Reactive energy export"
+      },
+      "reactive_energy_export_phase": {
+        "name": "Reactive energy export {phase}"
+      },
+      "reactive_energy_import": {
+        "name": "Reactive energy import"
+      },
+      "reactive_energy_import_phase": {
+        "name": "Reactive energy import {phase}"
+      },
+      "reactive_power_export": {
+        "name": "Reactive power export"
+      },
+      "reactive_power_export_phase": {
+        "name": "Reactive power export {phase}"
+      },
+      "reactive_power_import": {
+        "name": "Reactive power import"
+      },
+      "reactive_power_import_phase": {
+        "name": "Reactive power import {phase}"
+      },
+      "session_duration": {
+        "name": "Session duration"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "unknown": "Unknown",
+          "no_vehicle": "No vehicle",
+          "connected": "Connected",
+          "paused": "Paused",
+          "probing": "Probing",
+          "charging": "Charging",
+          "communication_error": "Communication error",
+          "service_mode": "Service mode"
+        }
+      },
+      "sum_battery_charge_discharge_dc": {
+        "name": "Sum battery charge/discharge DC"
+      },
+      "sum_inverter_control_values": {
+        "name": "Sum inverter control values"
+      },
+      "sum_output_inverter_ac": {
+        "name": "Sum output inverter AC"
+      },
+      "sum_pv_power_inverter_dc": {
+        "name": "Sum PV power inverter DC"
+      },
+      "sum_wallbox_charge_power_battery": {
+        "name": "Sum wallbox charge power battery"
+      },
+      "sum_wallbox_charge_power_grid": {
+        "name": "Sum wallbox charge power grid"
+      },
+      "sum_wallbox_charge_power_pv": {
+        "name": "Sum wallbox charge power PV"
+      },
+      "sum_wallbox_charge_power_total": {
+        "name": "Sum wallbox charge power total"
+      },
+      "supply_frequency": {
+        "name": "Supply frequency"
+      },
+      "system_state_of_charge": {
+        "name": "System state of charge"
+      },
+      "voltage_phase": {
+        "name": "Voltage {phase}"
+      },
+      "wallbox_state": {
+        "name": "Raw state"
+      }
+    },
+    "switch": {
+      "battery_usage_during_pv": {
+        "name": "Battery usage during PV"
+      },
+      "pause_charging": {
+        "name": "Pause charging"
+      }
+    }
+  },
+  "exceptions": {
+    "battery_has_priority": {
+      "message": "The home battery comes before the wallbox in the priority list of the KSEM. The wallbox can only use the battery if it comes first. Change the order on the wallbox page of the KSEM."
+    },
+    "cannot_connect": {
+      "message": "Can't connect to the KSEM at {host}"
+    },
+    "charge_mode_unknown": {
+      "message": "The current charge mode is not known yet (no data from the KSEM WebSocket). The value was not sent so that the charge mode is not overwritten. Try again in a moment."
+    },
+    "command_failed": {
+      "message": "The KSEM did not accept the command: {error}"
+    },
+    "invalid_auth": {
+      "message": "The KSEM rejected the password. Enter the current password via Settings → Devices & services."
+    },
+    "modbus_failed": {
+      "message": "Error reading the KSEM via Modbus TCP: {error}"
+    },
+    "not_one_ksem": {
+      "message": "This action needs exactly one KSEM that is set up and reachable."
+    },
+    "solar_plus_not_active": {
+      "message": "The KSEM only accepts this value while Solar Plus Mode is active. Select Solar Plus Mode first, then change the value. The KSEM keeps it for the next time."
+    },
+    "update_failed": {
+      "message": "Error reading data from the KSEM: {error}"
+    },
+    "wallbox_list_failed": {
+      "message": "Error reading the wallbox list from the KSEM: {error}"
+    }
+  },
+  "services": {
+    "set_timebased_charge": {
+      "name": "Set charging schedule",
+      "description": "Writes the weekly charging schedule (Time Mode) of the wallbox. It replaces the current one and repeats every week. Outside the windows the wallbox does not charge.",
+      "fields": {
+        "windows": {
+          "name": "Charging windows",
+          "description": "List of windows with start and end (full hours; may cross midnight), weekday (mon to sun, default: every day) and mode (power, solar_pure or solar_plus, default: power)."
+        }
+      }
+    },
+    "clear_timebased_charge": {
+      "name": "Clear charging schedule",
+      "description": "Clears the weekly charging schedule and selects Lock Mode, so the wallbox does not charge until another charge mode is selected."
+    }
+  }
+}
