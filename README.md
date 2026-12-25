@@ -21,6 +21,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-MIT-blue" alt="Lizenz: MIT"></a>
 </p>
 
+<p align="center">
+  <a href="https://www.paypal.com/paypalme/MeisterTR"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-FFB02E?style=for-the-badge" alt="Buy me a coffee über PayPal"></a>
+</p>
+
 <p align="center"><b>Deutsch</b> · <a href="README.en.md">English</a></p>
 
 ## Inhalt
@@ -34,6 +38,7 @@
 - [Sicherheit](#sicherheit)
 - [So hängt alles zusammen](#so-hängt-alles-zusammen)
 - [Mitgemacht haben](#mitgemacht-haben)
+- [Kaffee ausgeben](#kaffee-ausgeben)
 - [Lizenz](#lizenz)
 
 **Ausführliche Anleitungen**
@@ -125,6 +130,12 @@ Version 2.2.0 führt die Arbeit aus mehreren Forks zusammen. Danke an:
 - [@enra64](https://github.com/enra64): Phasenumschaltung, die wirklich umschaltet
 - [@majestro84](https://github.com/majestro84): Ladepause und korrektes Lesen der Modbus-Blöcke
 - [@nightrunner59](https://github.com/nightrunner59) und [@SAY-5](https://github.com/SAY-5): Korrekturen für neue Home-Assistant-Versionen und fehlende Werte
+
+## Kaffee ausgeben
+
+Die Integration ist kostenlos und bleibt es. Wenn sie dir hilft, freue ich mich über einen Kaffee:
+
+[![Buy me a coffee über PayPal](https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-FFB02E?style=for-the-badge)](https://www.paypal.com/paypalme/MeisterTR)
 
 ## Lizenz
 

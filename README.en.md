@@ -13,6 +13,10 @@
   Read grid, PV, battery and home consumption, control the wallbox. No cloud.
 </p>
 
+<p align="center">
+  <a href="https://www.paypal.com/paypalme/MeisterTR"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-FFB02E?style=for-the-badge" alt="Buy me a coffee via PayPal"></a>
+</p>
+
 <p align="center"><a href="README.md">Deutsch</a> · <b>English</b></p>
 
 This page is the short version. The detailed pages in [docs](docs) are in German.
@@ -77,6 +81,12 @@ data:
 - Reporting a problem: *Device page → ⋮ → Download diagnostics* and attach the file to an [issue](https://github.com/MeisterTR/ha-kostal-smartmeter/issues). Password and serial numbers are removed.
 
 Thanks to the authors of the forks that went into 2.2.0, listed in the [German README](README.md#mitgemacht-haben).
+
+## Buy me a coffee
+
+The integration is free and will stay free. If it helps you, I'd be happy about a coffee:
+
+[![Buy me a coffee via PayPal](https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-FFB02E?style=for-the-badge)](https://www.paypal.com/paypalme/MeisterTR)
 
 ## License
 
