@@ -224,7 +224,7 @@ class KsemChargeModeSelect(KsemWallboxEntity, SelectEntity):
     @ksem_command
     async def async_select_option(self, option: str) -> None:
         mode = REVERSE_MODE_MAP[option]
-        # With a mode given, set_charge_mode() can't raise ChargeModeUnknown
+        # Refused with ChargeModeUnknown while the quotas are not known
         await self._client.set_charge_mode(mode=mode)
         self._api_mode = mode
         self.async_write_ha_state()

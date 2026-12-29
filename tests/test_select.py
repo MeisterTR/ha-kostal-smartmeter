@@ -223,17 +223,20 @@ async def test_select_charge_mode(
     }
 
 
+@pytest.mark.parametrize("option", ["lock", "solar_plus"])
 async def test_select_charge_mode_without_websocket(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,
     mock_ksem: AiohttpClientMocker,
+    option: str,
 ) -> None:
-    """With a mode given it can be set even before the first message."""
-    await _select(hass, CHARGE_MODE, "lock")
-    put = _puts(mock_ksem, "/api/e-mobility/config/chargemode")[-1]
-    assert put[2]["mode"] == "lock"
-    assert put[2]["lastminchargingpowerquota"] == 100
-    assert put[2]["lastminpvpowerquota"] == 30
+    """Refused before the first message: the quotas in the KSEM are unknown."""
+    before = hass.states.get(CHARGE_MODE).state
+    with pytest.raises(HomeAssistantError) as err:
+        await _select(hass, CHARGE_MODE, option)
+    assert err.value.translation_key == "charge_mode_unknown"
+    assert not _puts(mock_ksem, "/api/e-mobility/config/chargemode")
+    assert hass.states.get(CHARGE_MODE).state == before
 
 
 async def test_phase_switching(

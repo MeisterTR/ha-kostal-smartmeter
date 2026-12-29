@@ -354,7 +354,7 @@
       "message": "Can't connect to the KSEM at {host}"
     },
     "charge_mode_unknown": {
-      "message": "The current charge mode is not known yet (no data from the KSEM WebSocket). The value was not sent so that the charge mode is not overwritten. Try again in a moment."
+      "message": "The current charge mode is not known yet (no data from the KSEM WebSocket). Nothing was sent so that the settings in the KSEM are not overwritten. Try again in a moment."
     },
     "command_failed": {
       "message": "The KSEM did not accept the command: {error}"

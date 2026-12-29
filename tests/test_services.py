@@ -70,6 +70,13 @@ def test_invalid(windows: list) -> None:
         SET_SCHEMA({"windows": windows})
 
 
+CHARGEMODE = {
+    "mode": "time",
+    "lastminchargingpowerquota": 50,
+    "lastminpvpowerquota": 30,
+}
+
+
 async def test_set_and_clear(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,
@@ -85,6 +92,14 @@ async def test_set_and_clear(
     assert (method.lower(), url.path) == ("put", PATH)
     assert len(data) == 21  # three changes on each day
 
+    # Quotas not known yet: nothing is written, the schedule stays
+    calls = mock_ksem.call_count
+    with pytest.raises(HomeAssistantError) as err:
+        await hass.services.async_call(DOMAIN, "clear_timebased_charge", blocking=True)
+    assert err.value.translation_key == "charge_mode_unknown"
+    assert mock_ksem.call_count == calls
+
+    init_integration.runtime_data.client.last_chargemode = dict(CHARGEMODE)
     await hass.services.async_call(DOMAIN, "clear_timebased_charge", blocking=True)
     schedule, mode = mock_ksem.mock_calls[-2:]
     assert schedule[1].path == PATH
@@ -98,6 +113,7 @@ async def test_errors(
     init_integration: MockConfigEntry,
     mock_ksem: AiohttpClientMocker,
 ) -> None:
+    init_integration.runtime_data.client.last_chargemode = dict(CHARGEMODE)
     mock_ksem.clear_requests()
     mock_ksem.put(f"{BASE}{PATH}", status=400)
     with pytest.raises(HomeAssistantError) as err:

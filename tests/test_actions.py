@@ -15,6 +15,8 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import (
 
 from .conftest import BASE, DOMAIN, UUID, register_ksem
 
+CHARGEMODE = {"mode": "hybrid", "mincharginpowerquota": 50, "minpvpowerquota": 30}
+
 ACTIONS = [
     pytest.param(
         "switch",
@@ -87,7 +89,7 @@ async def test_write_error(
     path: str,
     answer: dict[str, Any],
 ) -> None:
-    init_integration.runtime_data.client.last_chargemode = {"mode": "hybrid"}
+    init_integration.runtime_data.client.last_chargemode = dict(CHARGEMODE)
     _fail(mock_ksem, path, **answer)
     with pytest.raises(HomeAssistantError) as err:
         await hass.services.async_call(domain, service, data, blocking=True)
@@ -107,7 +109,7 @@ async def test_write_rejected_login_starts_reauth(
     path: str,
 ) -> None:
     """Token refused and the stored password too: ask for the new one."""
-    init_integration.runtime_data.client.last_chargemode = {"mode": "hybrid"}
+    init_integration.runtime_data.client.last_chargemode = dict(CHARGEMODE)
     mock_ksem.clear_requests()
     mock_ksem.put(f"{BASE}{path}", status=401)
     mock_ksem.post(f"{BASE}/api/web-login/token", status=401)

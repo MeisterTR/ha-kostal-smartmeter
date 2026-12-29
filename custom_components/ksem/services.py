@@ -11,7 +11,7 @@ from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 
-from .api import InvalidAuth, KsemClient
+from .api import InvalidAuth, KsemClient, solar_plus_quotas
 from .const import DOMAIN
 
 # Charge mode (as in the charge mode select) -> code of the schedule, 0 = off
@@ -89,6 +89,12 @@ def async_setup_services(hass: HomeAssistant) -> None:
 
     async def _write(windows: list[dict[str, Any]]) -> None:
         client = _client(hass)
+        # Clearing also sets the charge mode, which is refused while the quotas
+        # are not known: check first, so the schedule is not cleared alone
+        if not windows and None in solar_plus_quotas(client.last_chargemode):
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="charge_mode_unknown"
+            )
         try:
             await client.set_timebased_charge(build_schedule(windows))
             if not windows:

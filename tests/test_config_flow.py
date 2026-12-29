@@ -5,6 +5,7 @@ from unittest.mock import AsyncMock, patch
 
 import aiohttp
 import pytest
+import voluptuous as vol
 from homeassistant.config_entries import SOURCE_USER, SOURCE_ZEROCONF
 from homeassistant.const import CONF_HOST, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
@@ -14,6 +15,8 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import (
     AiohttpClientMocker,
 )
+
+from custom_components.ksem.config_flow import PASSWORD_SCHEMA, USER_SCHEMA
 
 from .conftest import BASE, DOMAIN, HOST, SERIAL, register_ksem
 
@@ -398,3 +401,8 @@ async def test_reauth_and_reconfigure_without_serial(
     )
     assert result["reason"] == "reconfigure_successful"
     assert mock_config_entry.data[CONF_PASSWORD] == "newer"
+
+
+@pytest.mark.parametrize("schema", [USER_SCHEMA, PASSWORD_SCHEMA])
+def test_password_is_masked(schema: vol.Schema) -> None:
+    assert schema.schema[CONF_PASSWORD].config["type"] == "password"

@@ -2,6 +2,7 @@
 
 import datetime
 from http import HTTPStatus
+from typing import Any
 from unittest.mock import patch
 
 import aiohttp
@@ -260,18 +261,23 @@ class TestSetChargeMode:
             await client.set_charge_mode(minpvpowerquota=50)
         assert aioclient_mock.call_count == 0
 
-    async def test_defaults_without_cache(
-        self, client: KsemClient, aioclient_mock: AiohttpClientMocker
+    @pytest.mark.parametrize("mode", ["lock", "grid", "pv", "hybrid"])
+    @pytest.mark.parametrize(
+        "cache", [{}, {"mode": "hybrid", "mincharginpowerquota": 50}]
+    )
+    async def test_mode_refused_without_quotas(
+        self,
+        client: KsemClient,
+        aioclient_mock: AiohttpClientMocker,
+        mode: str,
+        cache: dict[str, Any],
     ) -> None:
-        await client.set_charge_mode(mode="grid")
-        assert self._payload(aioclient_mock) == {
-            "mode": "grid",
-            "mincharginpowerquota": 0,
-            "minpvpowerquota": 0,
-            "lastminchargingpowerquota": 100,
-            "lastminpvpowerquota": 30,
-            "controlledby": 0,
-        }
+        """No made-up quotas: they would replace those stored in the KSEM."""
+        client.last_chargemode = cache
+        with pytest.raises(ChargeModeUnknown):
+            await client.set_charge_mode(mode=mode)
+        assert aioclient_mock.call_count == 0
+        assert client.last_chargemode == cache
 
     async def test_cache_fills_and_follows(
         self, client: KsemClient, aioclient_mock: AiohttpClientMocker
@@ -379,10 +385,14 @@ class TestSetChargeMode:
         aioclient_mock.clear_requests()
         _token(aioclient_mock)
         aioclient_mock.put(f"{BASE}/api/e-mobility/config/chargemode", status=400)
-        client.last_chargemode = {"mode": "pv"}
+        client.last_chargemode = last = {
+            "mode": "pv",
+            "lastminchargingpowerquota": 75,
+            "lastminpvpowerquota": 60,
+        }
         with pytest.raises(aiohttp.ClientResponseError):
             await client.set_charge_mode(mode="grid")
-        assert client.last_chargemode == {"mode": "pv"}
+        assert client.last_chargemode == last
 
 
 async def test_every_request_has_a_timeout(hass: HomeAssistant) -> None:

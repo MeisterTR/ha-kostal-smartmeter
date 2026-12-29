@@ -1,5 +1,12 @@
 # Änderungen
 
+## 2.2.1
+
+### Behoben
+
+- Das Passwort wird beim Einrichten, bei der erneuten Anmeldung und beim Ändern der Zugangsdaten verdeckt eingegeben.
+- Solange der KSEM die Solar-Plus-Werte noch nicht gemeldet hat, wird kein Lademodus mehr gesetzt. Bisher wurden dann 100 % und 30 % geschrieben und die eigenen Werte im KSEM überschrieben. Das gilt auch für `ksem.clear_timebased_charge`, der Wochenplan bleibt in dem Fall unverändert.
+
 ## 2.2.0
 
 Die Nummer springt von 0.4.0 auf 2.2.0, damit sie über der aller Forks liegt.

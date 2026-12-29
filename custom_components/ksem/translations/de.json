@@ -354,7 +354,7 @@
       "message": "Keine Verbindung zum KSEM unter {host}"
     },
     "charge_mode_unknown": {
-      "message": "Der aktuelle Lademodus ist noch nicht bekannt (keine Daten vom KSEM-WebSocket). Der Wert wurde nicht gesendet, damit der Lademodus nicht überschrieben wird. Bitte gleich noch einmal versuchen."
+      "message": "Der aktuelle Lademodus ist noch nicht bekannt (keine Daten vom KSEM-WebSocket). Es wurde nichts gesendet, damit die Einstellungen im KSEM nicht überschrieben werden. Bitte gleich noch einmal versuchen."
     },
     "command_failed": {
       "message": "Der KSEM hat den Befehl nicht angenommen: {error}"

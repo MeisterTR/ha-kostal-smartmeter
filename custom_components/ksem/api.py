@@ -62,7 +62,7 @@ class InvalidAuth(Exception):
 
 
 class ChargeModeUnknown(Exception):
-    """The current charge mode is not known yet, so it can't be kept."""
+    """Charge mode or Solar Plus quotas not known yet, so they can't be kept."""
 
 
 class SolarPlusNotActive(Exception):
@@ -193,7 +193,9 @@ class KsemClient:
         The quotas belong to the Solar Plus mode ("hybrid") and can only be
         changed while it is active. The KSEM (firmware 2.8.1) keeps them in
         its "last..." fields when the mode is left and restores them when it
-        is selected again; whatever a request contains for them in another
+        is selected again. They are only written as read from the KSEM: while
+        they are not known, every mode is refused with ChargeModeUnknown.
+        Whatever a request contains for them in another
         mode is dropped. The payload is the one of the KSEM web interface,
         with the fixed quotas of the other modes (FIXED_QUOTAS).
         """
@@ -215,9 +217,8 @@ class KsemClient:
             min_charge = mincharginpowerquota
         if minpvpowerquota is not None:
             min_pv = minpvpowerquota
-        # KSEM defaults, only while nothing was received yet
-        min_charge = 100 if min_charge is None else min_charge
-        min_pv = 30 if min_pv is None else min_pv
+        if min_charge is None or min_pv is None:
+            raise ChargeModeUnknown("Solar Plus quotas not received from the KSEM yet")
 
         active_charge, active_pv = FIXED_QUOTAS.get(mode, (min_charge, min_pv))
         payload = {
