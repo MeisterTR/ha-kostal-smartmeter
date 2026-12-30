@@ -17,7 +17,7 @@
   <a href="https://github.com/MeisterTR/ha-kostal-smartmeter/releases"><img src="https://img.shields.io/github/v/release/MeisterTR/ha-kostal-smartmeter?label=Version" alt="Neueste Version"></a>
   <a href="https://github.com/MeisterTR/ha-kostal-smartmeter/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/MeisterTR/ha-kostal-smartmeter/validate.yml?branch=main&label=Tests" alt="Tests"></a>
   <img src="https://img.shields.io/badge/Home_Assistant-ab_2025.2-41BDF5" alt="Home Assistant ab 2025.2">
-  <img src="https://img.shields.io/badge/HACS-Custom-41BDF5" alt="HACS: Custom Repository">
+  <img src="https://img.shields.io/badge/HACS-Default-41BDF5" alt="HACS: Default Repository">
   <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-MIT-blue" alt="Lizenz: MIT"></a>
 </p>
 
@@ -82,7 +82,7 @@ Die Wallbox wird immer **über den KSEM** gelesen und gesteuert, nie direkt.
 ## In drei Schritten einrichten
 
 1. **KSEM vorbereiten:** in seiner Weboberfläche unter *Modbus-Einstellungen → Modbus TCP* den Slave einschalten, die Verschlüsselung (TLS) **aus** lassen.
-2. **Integration installieren:** dieses Repository als benutzerdefiniertes Repository vom Typ *Integration* hinzufügen, herunterladen und Home Assistant neu starten.
+2. **Integration installieren:** im Marketplace von Home Assistant (vor 2026.11: HACS) nach **Kostal Smartmeter** suchen, herunterladen und Home Assistant neu starten. Oder direkt öffnen:
 
    [![Repository in Home Assistant öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MeisterTR&repository=ha-kostal-smartmeter&category=Integration)
 3. **Einrichten:** *Einstellungen → Geräte & Dienste*, den gefundenen KSEM wählen oder *Integration hinzufügen → Kostal Smartmeter*. Gebraucht wird das Passwort der KSEM-Weboberfläche.

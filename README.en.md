@@ -39,7 +39,7 @@ Tested on a KSEM G2 (firmware 2.8.1, in the fork of [@nbrass](https://github.com
 ## Setup
 
 1. **Prepare the KSEM:** in its web interface under *Modbus settings → Modbus TCP* turn the slave on and leave encryption (TLS) **off**.
-2. **Install:** add this repository as a custom repository of type *Integration*, download it and restart Home Assistant.
+2. **Install:** search for **Kostal Smartmeter** in the Home Assistant Marketplace (before 2026.11: HACS), download it and restart Home Assistant. Or open it directly:
 
    [![Open the repository in Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MeisterTR&repository=ha-kostal-smartmeter&category=Integration)
 3. **Add it:** under *Settings → Devices & services* pick the discovered KSEM, or *Add integration → Kostal Smartmeter*. You need the password of the KSEM web interface.

@@ -15,9 +15,10 @@ Die Integration nutzt Port 502 und Geräte-ID 1.
 
 **Über den Marketplace oder HACS** (empfohlen, Updates kommen von selbst):
 
-1. Ab Home Assistant 2026.11: *Marketplace → ⋮ → Benutzerdefinierte Repositories*. Davor: *HACS → ⋮ → Benutzerdefinierte Repositories*.
-2. `https://github.com/MeisterTR/ha-kostal-smartmeter` mit dem Typ *Integration* hinzufügen.
-3. **Kostal Smartmeter** herunterladen und Home Assistant neu starten.
+1. Ab Home Assistant 2026.11 den *Marketplace* öffnen, davor *HACS*.
+2. Nach **Kostal Smartmeter** suchen, herunterladen und Home Assistant neu starten.
+
+Wird sie dort nicht gefunden: *⋮ → Benutzerdefinierte Repositories* öffnen und `https://github.com/MeisterTR/ha-kostal-smartmeter` mit dem Typ *Integration* hinzufügen.
 
 **Von Hand:** `ksem.zip` aus dem [neuesten Release](https://github.com/MeisterTR/ha-kostal-smartmeter/releases) laden, den Ordner `ksem` nach `config/custom_components/` kopieren, neu starten.
 
